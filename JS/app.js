@@ -5,15 +5,15 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 
 async function obtenerPosicion() {
-    const respuesta = await fetch('http://api.open-notify.org/iss-now.json');
+    const respuesta = await fetch('https://api.wheretheiss.at/v1/satellites/25544');
     const datos = await respuesta.json();
-    return datos.iss_position;
+    return datos;
 }
 
 async function obtenerAstronautas() {
-    const respuesta = await fetch('http://api.open-notify.org/astros.json');
+    const respuesta = await fetch('https://corquaid.github.io/international-space-station-APIs/JSON/people-in-space.json');
     const datos = await respuesta.json();
-    return datos.people;
+    return datos.people.filter(astronauta => astronauta.iss === true);
 }
 
 let marker = null;
@@ -21,7 +21,7 @@ let posiciones = [];
 let polyline = null;
 
 const iconoISS = L.icon({
-    iconUrl: '/IMG/EstaciónEspacial.png',
+    iconUrl: 'IMG/EstaciónEspacial.png',
     iconSize: [30, 30]
 });
 
@@ -46,15 +46,15 @@ async function actualizarMapa() {
 
     document.getElementById('latitudValor').textContent = posicion.latitude + '°';
     document.getElementById('longitudValor').textContent = posicion.longitude + '°';
-    document.getElementById('altitudValor').textContent = 408 + ' km';
-    document.getElementById('velocidadValor').textContent = 27600 + ' km/h';
+    document.getElementById('altitudValor').textContent = posicion.altitude.toFixed(2) + ' KM';
+    document.getElementById('velocidadValor').textContent = posicion.velocity.toFixed(2) + ' KM/H';
 
     const astronautas = await obtenerAstronautas();
     const listaAstronautas = document.getElementById('astronautasValor');
     listaAstronautas.innerHTML = '';
     astronautas.forEach(astronauta => {
         const li = document.createElement('li');
-        li.textContent = astronauta.name + ' (' + astronauta.craft + ')';
+        li.textContent = astronauta.name + ' (' + astronauta.spacecraft + ')';
         listaAstronautas.appendChild(li);
     });
     
