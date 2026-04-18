@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreador Estación Espacial</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+<body>
+    <header>
+        <h1>Rastreador de la Estación Espacial Internacional (ISS)</h1>
+        <img src="/IMG/Astronauta.jpg" alt="Astronauta" class="astro">
+    </header>
+
+    <main>
+        <div>
+            <span id="hora">Hora Local Colombia: </span>
+            <div id="reloj">
+            
+            </div>
+        </div>
+        <div id="map">
+
+        </div>
+    </main>
+
+    <aside>
+        <h2>Datos Provenientes de la ISS</h2>
+        <div id="panel-datos">
+            <div class="tarjeta">
+                <span>Latitud:</span>
+                <p id="latitudValor">Cargando...</p>
+            </div>
+            <div class="tarjeta">
+                <span>Longitud:</span>
+                <p id="longitudValor">Cargando...</p>
+            </div>
+            <div class="tarjeta">
+                <span>Altitud:</span>
+                <p id="altitudValor">Cargando...</p>
+            </div>
+            <div class="tarjeta">
+                <span>Velocidad:</span>
+                <p id="velocidadValor">Cargando...</p>
+            </div>
+            <div class="tarjeta">
+                <span>Astronautas a Bordo:</span>
+                <ul id="astronautasValor">
+                    <li>Cargando...</li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <div id="proximoPaso">
+        <h3>La Estación Espacial Internacional (ISS), estara cerca de tu posición actual: </h3>
+        <p id="proximoPasoValor"></p>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="JS/app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/4.0.0/satellite.min.js"></script>
+</body>
+</html>
